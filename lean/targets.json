@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101744-2E87-florez-junes-ramirez-conjecture-1-xz-plane-count",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Flórez, Junes, and Ramírez conjectured that for every integer $k\\ge 1$, the number of paths in $C_3^+(k)$ lying entirely in the $xz$-plane satisfies\n\n$$\n\\#\\{P\\in C_3^+(k):P\\subseteq \\{y=0\\}\\}\n=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.\n$$\n\nProve or disprove this universal equality.",
+          "title": "Flórez–Junes–Ramírez Conjecture 1 on cubic lattice paths in the xz-plane",
+          "value": "The question tests whether the proposed binomial sum counts the paths when plane containment and the return to height zero are both imposed."
+        },
+        "zh": {
+          "statement": "Flórez、Junes 和 Ramírez 猜想，对每个整数 $k\\ge 1$，$C_3^+(k)$ 中完全位于 $xz$ 平面的路径数满足\n\n$$\n\\#\\{P\\in C_3^+(k):P\\subseteq \\{y=0\\}\\}\n=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.\n$$\n\n证明或否证这一全称等式。",
+          "title": "Flórez–Junes–Ramírez 猜想 1 关于 xz 平面内的立方格路径计数",
+          "value": "这道题检验在路径始终位于指定平面、且最终回到零高度的条件下，给定的二项式和能否正确计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigoberto Flórez",
+          "Leandro Junes",
+          "José L. Ramírez"
+        ],
+        "locator": "§6, Conjecture 1, p. 23, with Table 4, first row, p. 24. The definition of C₃⁺(k) is in §2, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Rigoberto Flórez, Leandro Junes, and José L. Ramírez posed Conjecture 1 in §6. Deleting the zero y-coordinate identifies its paths with C₂⁺(k). In §4, Theorem 13(2) and the n = 2 specialization give the count Cₖ₊₁, where Cⱼ is the jth Catalan number. Figure 1 gives 14 at k = 3, whereas the conjectured sum and Table 4 give 36. TrureTuring formalizes the refutation in D5.S0.Certificates.FlorezCubicLatticePlanePathCountRefutation.result1 at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "c23528c3e574cf9f17744dc822a3d128420b8983",
+        "sha256": "5f5d7c06ea75fee3e05e1709f6a2a33456c1be1bff35f42f672e328b2d1f0fcf"
+      },
+      "state": "preparing",
+      "target_digest": "18a76194ce735890897b100f0e7d4b790d6b4bb32178d00f37457cfbd9580352"
+    }
+  }
 }
