@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At r = 0 every summand vanishes. At r = k the coordinate sums use every one of the k steps.",
+      "clause": "signed-step-path",
+      "conclusion": "Each length-k list of signed steps specifies one path and successive vertex differences recover that list.",
+      "definitions": "Fin 3 selects x, y, or z and Bool selects the sign. The integer coordinate sums reconstruct the ordered vertex sequence from the signed steps.",
+      "dependencies": "The path representation and prefix sums use finite indices, signs, integer coordinates, and finite sums from the displayed Mathlib imports.",
+      "hypotheses": "The walk starts at the origin and each unit step is in a signed coordinate direction. The initial vertex is encoded by the empty sum.",
+      "nonvacuity": "A sequence of positive x-axis units exists at each allowed length and starts at the origin under the prefix definition.",
+      "quantifiers": "For a fixed natural length k, Fin k indexes every step exactly once. Prefix position r is a natural step count.",
+      "scope_and_credit": "Section 2, p. 3, gives the signed-step representation and prefix algebra. The printed first-step sentence omits the minus sign allowed by its subsequent rule for every step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 0 the height is automatically zero. At r = k both prefix nonnegativity and the required terminal zero apply.",
+      "clause": "height-and-return",
+      "conclusion": "The Lean conjunction expresses the intersection of paths with nonnegative prefix height and paths ending on the horizontal plane.",
+      "definitions": "The last coordinate from §2 is coordinate 2 in Lean’s zero-based Fin 3. The conjunction defines membership in C₃⁺(k).",
+      "dependencies": "The height constraints depend on latticePrefix and the natural index set. The decidable predicate implements the finite filter.",
+      "hypotheses": "A path has nonnegative third coordinate at each nonempty prefix and third coordinate zero at its final vertex.",
+      "nonvacuity": "Positive x-axis walks stay at height zero on every prefix and at the last vertex for each positive length.",
+      "quantifiers": "The positive values of r : Fin (k + 1) are exactly the integer prefix indices 1 through k.",
+      "scope_and_credit": "The intersection definition is from §2, p. 3. It supplies exactly the ambient path family cited in Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The starting vertex is zero independently of the steps, and the finite prefix test includes the final vertex.",
+      "clause": "xz-containment",
+      "conclusion": "A path passes inXzPlane exactly when its whole broken line is contained in the xz-plane of Conjecture 1.",
+      "definitions": "The xz-plane is the set of points with y coordinate zero. Lean uses the second coordinate, index 1, to express containment.",
+      "dependencies": "Plane containment uses latticePrefix and a finite universal test. The underlying equivalence uses the plane’s closure under line segments.",
+      "hypotheses": "Each prefix vertex has y coordinate zero, which also places every segment of the associated broken line in the plane.",
+      "nonvacuity": "Every positive x-axis walk satisfies this plane condition, so intersection with the height predicate leaves paths at all allowed lengths.",
+      "quantifiers": "Every index r with 1 ≤ r ≤ k is checked in Lean. The vertex at index zero is the origin and satisfies the same coordinate equation.",
+      "scope_and_credit": "Conjecture 1 names the xz-plane on p. 23. Exchanging x and y connects the separately numbered yz-plane Conjecture 2 to the same count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different ordered sequences remain distinct even when they share vertices, an endpoint, or the same set of segments.",
+      "clause": "ordered-path-count",
+      "conclusion": "The filtered finset cardinality equals the count of paths on the left side of the frozen display.",
+      "definitions": "The left side counts ordered paths with multiplicity one for each sequence of signed steps from the origin.",
+      "dependencies": "The finite function-space instance enumerates the step sequences. The two decidable predicates determine which elements are kept.",
+      "hypotheses": "An ordered sequence contributes exactly when it satisfies the nonnegative height, terminal return, and xz-plane containment conditions.",
+      "nonvacuity": "The finite set contains straight positive x-axis walks satisfying both filters. Figure 1 gives 14 admissible walks of length three after identifying the xz-plane with the two-dimensional lattice.",
+      "quantifiers": "Finset.univ ranges over every signed step sequence of fixed length k once, and the filter tests both predicates on each sequence.",
+      "scope_and_credit": "Section 2, p. 3, specifies ordered components. The xz-plane count is the left-hand side of the authors’ Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are present. They give the factors choose(k, 0) and choose(k, k) in the outer binomial coefficient.",
+      "clause": "binomial-sum",
+      "conclusion": "The natural-number sum equals the printed rational expression because the central binomial coefficient divided by i + 1 is the i-th Catalan integer.",
+      "definitions": "Nat.choose encodes the factors with arguments (2i, i) and (k, i − 1). The product is divided by i + 1 in each term.",
+      "dependencies": "The definition uses finite interval summation and Nat.choose. Exact Catalan divisibility justifies the interpretation of natural-number division.",
+      "hypotheses": "Throughout the index range i ≥ 1 and i − 1 ≤ k, so natural subtraction gives the printed index and the denominator is positive.",
+      "nonvacuity": "The sum has k + 1 terms at every positive length. Table 4 records its value 36 at length three.",
+      "quantifiers": "For each admissible k, the finite interval Icc 1 (k + 1) includes every integer summation index from 1 through k + 1.",
+      "scope_and_credit": "The product of binomial coefficients and its per-term denominator are the formula printed in Conjecture 1, p. 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-one case is included and the empty walk is outside the quantified claim. A single admissible length can refute the universal equality.",
+      "clause": "universal-equality",
+      "conclusion": "The frozen obligation is the universal equality asserted in Conjecture 1. The fixed solution gives a proof of its negation.",
+      "definitions": "The sides of the equality are the filtered cardinality of ordered xz-plane paths and the interval sum from the printed formula.",
+      "dependencies": "The target combines the explicit path and sum definitions. The proof citation uses TrureTuring result1 for the same definitions and universal scope.",
+      "hypotheses": "Positive length is the sole outer restriction. The two filters express precisely the path-family and plane conditions in the source.",
+      "nonvacuity": "The length k = 3 is in the domain. Figure 1 gives 14 paths after dropping the zero y coordinate, and the first row of Table 4 gives 36.",
+      "quantifiers": "The Lean binder ranges over every natural k and uses 1 ≤ k as an implication hypothesis, matching all positive integer lengths in both translations.",
+      "scope_and_credit": "Flórez, Junes, and Ramírez posed Conjecture 1 on p. 23. Their earlier results imply the counterexample, and TrureTuring formalizes the negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "04d50b9a3d0b6a249c6413bae54464905aa97781d81dba1597d8b873b82284b3",
+  "repository": "lean4human/L4H-20261210-101744-2E87-florez-junes-ramirez-conjecture-1-xz-plane-count",
+  "reviewer_operation": "site-review-Ad38uvPb4-2VeEXvsGsTdtH5CufXk6LYXDSyh022gXA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact manuscript clauses cover the signed unit steps from the origin, prefix heights, terminal height, containment in the xz-plane, ordered path cardinality, both binomial factors and the summation limits, and the equality for every positive length. Section 2 supplies the definitions and §6 Conjecture 1 supplies the plane, equality and complete quantifier. Theorem 13(2), its dimension-two example, Figure 1 and Table 4 identify the prior written counterexample for the same scope.",
+  "source_digest": "5f5d7c06ea75fee3e05e1709f6a2a33456c1be1bff35f42f672e328b2d1f0fcf",
+  "target_id": "proposition"
+}

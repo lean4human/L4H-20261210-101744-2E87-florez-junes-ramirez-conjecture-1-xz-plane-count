@@ -24,6 +24,30 @@
           "value": "这道题检验在路径始终位于指定平面、且最终回到零高度的条件下，给定的二项式和能否正确计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty prefix is the origin, the last prefix is included in the plane and height tests, and the formula includes both endpoint indices.",
+        "correspondence": {
+          "conclusion": "The proposition is the universal equality of the filtered cardinality and the printed finite binomial sum.",
+          "correspondence": "The zero-based second and third coordinates encode y and z. Each signed step sequence recovers the full path, and Catalan divisibility makes each natural-number quotient exact.",
+          "definitions": "Section 2, p. 3 gives the origin, signed coordinate steps, prefix sums, nonnegative height, and terminal return. The target adds the xz-plane filter named by the conjecture.",
+          "hypotheses": "Lean uses natural lengths with 1 ≤ k. For each such length, the counted paths meet the three height, return, and plane conditions.",
+          "reviewer": "site-review-Ad38uvPb4-2VeEXvsGsTdtH5CufXk6LYXDSyh022gXA",
+          "scope": "The frozen proposition covers all positive lengths for the xz-plane formulation of Conjecture 1, with the authors and §6 location fixed by the publication record.",
+          "source_statement": "Section 6, Conjecture 1 on p. 23 states an equality for all k ≥ 1 and points to the first row of Table 4 on p. 24."
+        },
+        "dependencies": "The source correspondence uses §2 and Conjecture 1. Theorem 13(2), Figure 1, and Table 4 support the written counterexample. The Lean proof refers to the fixed result1.",
+        "domains": "Lengths and summation indices are finite natural-number indices, signed steps are Fin 3 × Bool, and coordinates are integers.",
+        "evidence": {
+          "audit_sha256": "af8bb29bc7588fde17c524d95ac3350aae7ae77efb1abf7658f5ef9c252cae6f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "04d50b9a3d0b6a249c6413bae54464905aa97781d81dba1597d8b873b82284b3"
+        },
+        "nonvacuity": "Walking only in the positive x direction supplies a path at any positive length. The length-three count supplies a published test of the proposed equality.",
+        "preparer": "site-publication-c23528c3e574cf9f17744dc822a3d128420b8983",
+        "reviewer": "site-review-Ad38uvPb4-2VeEXvsGsTdtH5CufXk6LYXDSyh022gXA",
+        "source_sha256": "5f5d7c06ea75fee3e05e1709f6a2a33456c1be1bff35f42f672e328b2d1f0fcf",
+        "target_digest": "18a76194ce735890897b100f0e7d4b790d6b4bb32178d00f37457cfbd9580352"
+      },
       "source": {
         "authors": [
           "Rigoberto Flórez",
@@ -36,7 +60,7 @@
         "revision": "c23528c3e574cf9f17744dc822a3d128420b8983",
         "sha256": "5f5d7c06ea75fee3e05e1709f6a2a33456c1be1bff35f42f672e328b2d1f0fcf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "18a76194ce735890897b100f0e7d4b790d6b4bb32178d00f37457cfbd9580352"
     }
   }

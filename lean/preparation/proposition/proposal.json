@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A path starts at $p_0=(0,0,0)$ and takes $k$ unit steps in $\\mathbb{Z}^3$, each in one of the directions $\\pm e_1,\\pm e_2,\\pm e_3$. Write $p_r=(x_r,y_r,z_r)$ for its vertex after $r$ steps.",
+      "id": "signed-step-path",
+      "lean_fragment": "private abbrev LatticeStep := Fin 3 × Bool\n\nprivate abbrev LatticePath (k : ℕ) := Fin k → LatticeStep\n\n-- Coordinates after the first r steps, measured from the origin.\nprivate def latticePrefix {k : ℕ} (P : LatticePath k) (r : ℕ) : Fin 3 → ℤ := fun c =>\n  ∑ i : Fin k, if (i : ℕ) < r ∧ (P i).1 = c then (if (P i).2 then 1 else -1) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It belongs to $C_3^+(k)$ exactly when $z_r\\ge 0$ for every $1\\le r\\le k$ and $z_k=0$.",
+      "id": "height-and-return",
+      "lean_fragment": "private def inCThreePlus {k : ℕ} (P : LatticePath k) : Prop :=\n  (∀ r : Fin (k + 1), 0 < (r : ℕ) → 0 ≤ latticePrefix P r 2) ∧ latticePrefix P k 2 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is contained in the $xz$-plane if $y_r=0$ for every $0\\le r\\le k$.",
+      "id": "xz-containment",
+      "lean_fragment": "private def inXzPlane {k : ℕ} (P : LatticePath k) : Prop :=\n  ∀ r : Fin (k + 1), 0 < (r : ℕ) → latticePrefix P r 1 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paths are counted as ordered step sequences.",
+      "id": "ordered-path-count",
+      "lean_fragment": "private def countXzPaths (k : ℕ) : ℕ :=\n  (Finset.univ.filter fun P : LatticePath k => inCThreePlus P ∧ inXzPlane P).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.",
+      "id": "binomial-sum",
+      "lean_fragment": "private def proposedCount (k : ℕ) : ℕ :=\n  ∑ i ∈ Finset.Icc 1 (k + 1), Nat.choose (2 * i) i * Nat.choose k (i - 1) / (i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Flórez, Junes, and Ramírez conjectured that for every integer $k\\ge 1$, the number of paths in $C_3^+(k)$ lying entirely in the $xz$-plane satisfies\n\n$$\n\\#\\{P\\in C_3^+(k):P\\subseteq \\{y=0\\}\\}\n=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.\n$$\n\nProve or disprove this universal equality.",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k, 1 ≤ k → countXzPaths k = proposedCount k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c23528c3e574cf9f17744dc822a3d128420b8983",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the entire conjectured equality over positive lengths. The fixed formal refutation applies to that proposition and uses the length-three discrepancy 14 versus 36.",
+      "credit": "Rigoberto Flórez, Leandro Junes, and José L. Ramírez posed Conjecture 1 in the 2017 publication in volume 21 (2018). Their paper supplies the ingredients of the counterexample. TrureTuring records the formal refutation in result1.",
+      "motivation": "The authors proposed a binomial sum for walks confined to a vertical coordinate plane. Confinement lets one compare that sum with their two-dimensional walk count.",
+      "statement": "Flórez, Junes, and Ramírez conjectured that for every integer $k\\ge 1$, the number of paths in $C_3^+(k)$ lying entirely in the $xz$-plane satisfies\n\n$$\n\\#\\{P\\in C_3^+(k):P\\subseteq \\{y=0\\}\\}\n=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.\n$$\n\nProve or disprove this universal equality.",
+      "title": "Flórez–Junes–Ramírez Conjecture 1 on cubic lattice paths in the xz-plane"
+    },
+    "zh": {
+      "contribution": "冻结目标逐项表达原猜想的有序计数、平面约束与正长度全称等式。固定声明以三步时的 14 与 36 否证该等式。",
+      "credit": "Rigoberto Flórez、Leandro Junes 与 José L. Ramírez 在 2017 年发表、编入期刊 2018 年卷的论文中提出猜想 1。该文给出推出反例所需的计数，TrureTuring 在 result1 中形式化否证。",
+      "motivation": "作者给出一个二项式和来计算完全位于竖直坐标平面内的路径。删去恒为零的坐标后，可以用论文的二维路径计数核对这个和。",
+      "statement": "Flórez、Junes 和 Ramírez 猜想，对每个整数 $k\\ge 1$，$C_3^+(k)$ 中完全位于 $xz$ 平面的路径数满足\n\n$$\n\\#\\{P\\in C_3^+(k):P\\subseteq \\{y=0\\}\\}\n=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.\n$$\n\n证明或否证这一全称等式。",
+      "title": "Flórez–Junes–Ramírez 猜想 1 关于 xz 平面内的立方格路径计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101744-2E87-florez-junes-ramirez-conjecture-1-xz-plane-count",
+  "review_scope": {
+    "boundary_cases": "The empty prefix is the origin, the last prefix is included in the plane and height tests, and the formula includes both endpoint indices.",
+    "correspondence": {
+      "conclusion": "The proposition is the universal equality of the filtered cardinality and the printed finite binomial sum.",
+      "correspondence": "The zero-based second and third coordinates encode y and z. Each signed step sequence recovers the full path, and Catalan divisibility makes each natural-number quotient exact.",
+      "definitions": "Section 2, p. 3 gives the origin, signed coordinate steps, prefix sums, nonnegative height, and terminal return. The target adds the xz-plane filter named by the conjecture.",
+      "hypotheses": "Lean uses natural lengths with 1 ≤ k. For each such length, the counted paths meet the three height, return, and plane conditions.",
+      "reviewer": "site-review-Ad38uvPb4-2VeEXvsGsTdtH5CufXk6LYXDSyh022gXA",
+      "scope": "The frozen proposition covers all positive lengths for the xz-plane formulation of Conjecture 1, with the authors and §6 location fixed by the publication record.",
+      "source_statement": "Section 6, Conjecture 1 on p. 23 states an equality for all k ≥ 1 and points to the first row of Table 4 on p. 24."
+    },
+    "dependencies": "The source correspondence uses §2 and Conjecture 1. Theorem 13(2), Figure 1, and Table 4 support the written counterexample. The Lean proof refers to the fixed result1.",
+    "domains": "Lengths and summation indices are finite natural-number indices, signed steps are Fin 3 × Bool, and coordinates are integers.",
+    "nonvacuity": "Walking only in the positive x direction supplies a path at any positive length. The length-three count supplies a published test of the proposed equality.",
+    "preparer": "site-publication-c23528c3e574cf9f17744dc822a3d128420b8983",
+    "reviewer": "site-review-Ad38uvPb4-2VeEXvsGsTdtH5CufXk6LYXDSyh022gXA",
+    "source_sha256": "5f5d7c06ea75fee3e05e1709f6a2a33456c1be1bff35f42f672e328b2d1f0fcf",
+    "target_digest": "18a76194ce735890897b100f0e7d4b790d6b4bb32178d00f37457cfbd9580352"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigoberto Flórez",
+      "Leandro Junes",
+      "José L. Ramírez"
+    ],
+    "locator": "§6, Conjecture 1, p. 23, with Table 4, first row, p. 24. The definition of C₃⁺(k) is in §2, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Rigoberto Flórez, Leandro Junes, and José L. Ramírez posed Conjecture 1 in §6. Deleting the zero y-coordinate identifies its paths with C₂⁺(k). In §4, Theorem 13(2) and the n = 2 specialization give the count Cₖ₊₁, where Cⱼ is the jth Catalan number. Figure 1 gives 14 at k = 3, whereas the conjectured sum and Table 4 give 36. TrureTuring formalizes the refutation in D5.S0.Certificates.FlorezCubicLatticePlanePathCountRefutation.result1 at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "c23528c3e574cf9f17744dc822a3d128420b8983",
+    "sha256": "5f5d7c06ea75fee3e05e1709f6a2a33456c1be1bff35f42f672e328b2d1f0fcf"
+  },
+  "source_digest": "5f5d7c06ea75fee3e05e1709f6a2a33456c1be1bff35f42f672e328b2d1f0fcf",
+  "sources": {
+    "README.md": {
+      "sha256": "5f5d7c06ea75fee3e05e1709f6a2a33456c1be1bff35f42f672e328b2d1f0fcf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Nat.Choose.Central\nimport Mathlib.Order.Interval.Finset.Nat\n\nopen scoped BigOperators\n\n-- A step specifies one of three axes and its direction.\nprivate abbrev LatticeStep := Fin 3 × Bool\n\nprivate abbrev LatticePath (k : ℕ) := Fin k → LatticeStep\n\n-- Coordinates after the first r steps, measured from the origin.\nprivate def latticePrefix {k : ℕ} (P : LatticePath k) (r : ℕ) : Fin 3 → ℤ := fun c =>\n  ∑ i : Fin k, if (i : ℕ) < r ∧ (P i).1 = c then (if (P i).2 then 1 else -1) else 0\n\n-- The z-coordinate is nonnegative on all prefixes and zero at the final vertex.\nprivate def inCThreePlus {k : ℕ} (P : LatticePath k) : Prop :=\n  (∀ r : Fin (k + 1), 0 < (r : ℕ) → 0 ≤ latticePrefix P r 2) ∧ latticePrefix P k 2 = 0\n\n-- All vertices have y-coordinate zero. The initial vertex is already the origin.\nprivate def inXzPlane {k : ℕ} (P : LatticePath k) : Prop :=\n  ∀ r : Fin (k + 1), 0 < (r : ℕ) → latticePrefix P r 1 = 0\n\nprivate instance {k : ℕ} : DecidablePred (@inCThreePlus k) := fun P => by\n  unfold inCThreePlus\n  infer_instance\n\nprivate instance {k : ℕ} : DecidablePred (@inXzPlane k) := fun P => by\n  unfold inXzPlane\n  infer_instance\n\nprivate def countXzPaths (k : ℕ) : ℕ :=\n  (Finset.univ.filter fun P : LatticePath k => inCThreePlus P ∧ inXzPlane P).card\n\n-- The central binomial coefficient is divisible by i + 1 in each summand.\nprivate def proposedCount (k : ℕ) : ℕ :=\n  ∑ i ∈ Finset.Icc 1 (k + 1), Nat.choose (2 * i) i * Nat.choose k (i - 1) / (i + 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ k, 1 ≤ k → countXzPaths k = proposedCount k\n",
+    "state": "preparing",
+    "target_digest": "18a76194ce735890897b100f0e7d4b790d6b4bb32178d00f37457cfbd9580352"
+  },
+  "target_id": "proposition"
+}
